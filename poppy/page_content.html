@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html xmlns:diy>
+<head>
+<meta charset="utf-8">
+<title>首页</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Cache-Control" content="public">
+<meta name="renderer" content="webkit">
+<!-- <meta name="viewport"
+	content="initial-scale=1, maximum-scale=1, user-scalable=no"> -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="Keywords" content="" />
+<meta name="Description" content="" />
+
+<meta http-equiv="X-XSS-Protection" content="0">
+<meta content="text/html; charset=UTF-8; X-Content-Type-Options=nosniff"
+	http-equiv="Content-Type" />
+<link type="image/x-icon" rel="icon"
+	href="/website/wenshu/images/favicon.ico" />
+<link type="image/x-icon" rel="shortcut icon"
+	href="/website/wenshu/images/favicon.ico" />
+<link rel="stylesheet" href="/website/wenshu/css/common.css" />
+<link rel="stylesheet"
+	href="/website/common/plugins/layui/css/layui.css" />
+<script>
+      /*互联网或法院专网标识(inner:法院内网；outer:互联网)*/
+      $globalNet = "outer";
+      (function(){
+        if(!0){return;}
+        document.createElement("diy");
+        document.createElement("diy:lawyee");
+      })()
+      
+       function login(url){
+    		if(navigator.userAgent.indexOf("MSIE")>-1){
+                var referLink = document.createElement('a');
+                referLink.href=url;
+                document.body.appendChild(referLink);
+                referLink.click();
+            }else{
+            	window.location.href=url;
+            }
+      }
+    </script>
+<script src="/website/common/jquery.min.js"></script>
+<script src="/website/common/plugins/layui/layui.js"></script>
+<script src="/website/wenshu/js/version.js"></script>
+<script>(function($) {"use strict";$.event.special.valuechange = {teardown: function (namespaces) {$(this).unbind('.valuechange');},handler: function (e) {$.event.special.valuechange.triggerChanged($(this));},add: function (obj) {$(this).on('keyup.valuechange cut.valuechange paste.valuechange input.valuechange', obj.selector, $.event.special.valuechange.handler);},triggerChanged: function (element) {var current = element[0].contentEditable === 'true' ? element.html() : element.val() , previous = typeof element.data('previous') === 'undefined' ? element[0].defaultValue : element.data('previous');if (current !== previous) {element.trigger('valuechange', [element.data('previous')]);element.data('previous', current);}}}})(window.jQuery);</script>
+<link rel="stylesheet" href="/website/wenshu/css/common.css" />
+<link rel="stylesheet" href="/website/wenshu/css/index.css?v=1.0" />
+<link rel="stylesheet"
+	href="/website/wenshu/js/dist/themes/default/style.min.css" />
+<script type="text/javascript" src="/website/wenshu/js/divscroll.js"></script>
+<script src="/website/wenshu/js/dist/jstree.min.js"></script>
+<script src="/website/wenshu/js/accounting.min.js"></script>
+<script src="/website/wenshu/js/wenshulist1.js?v=1.0"></script>
+<script src="/website/wenshu/js/placeholder.js"></script>
+<script src="/website/wenshu/js/common.js"></script>
+
+
+<style>
+textarea {
+	resize: none;
+}
+
+.jstree-default .jstree-anchor {
+	line-height: 24px;
+	max-width: 192px;
+}
+
+.jstree-anchor, .jstree-anchor:link, .jstree-anchor:visited,
+	.jstree-anchor:hover, .jstree-anchor:active {
+	text-decoration: none;
+	color: #333;
+}
+
+.laydate-icon {
+	border: 1px solid #C6C6C6;
+	background-image: none;
+}
+
+.cpws-tips {
+	/* width: 295px; */
+	position: fixed;
+	/* top: 100px; */
+	bottom:50px;
+	right: 20px;
+	z-index: 10001;
+	border-radius: 5px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	-ms-border-radius: 5px;
+	-o-border-radius: 5px;
+}
+.cpws-tips a {
+	display:inline-block;
+	width:100%;
+	height:100%;
+}
+.cpws-xctg {
+	width: 75px;
+	position: fixed;
+	bottom: 10px;
+	right: 50px;
+	z-index: 10001;
+	border-radius: 5px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	-ms-border-radius: 5px;
+	-o-border-radius: 5px;
+}
+.cpws-xctg a {
+	display:inline-block;
+	width:100%;
+	height:100%;
+}
+
+/* 点击飘窗开始 */
+.cpws-tipBtn{
+				position:fixed;
+				top:170px;
+				right:60px;
+				width: 111px;
+				height: 121px;
+				background: url(/website/wenshu/images/upgradeNotice.png) no-repeat center center;
+				cursor:pointer;
+				z-index:2;
+			}
+			.cpws-tips2{
+				width:288px;
+				padding:130px 10px 0 10px;
+				position:fixed;
+				top:170px;
+				right:35px;
+				background:#fff url(/website/wenshu/images/notice-bg.png) no-repeat left top;
+				z-index:10001;
+				box-shadow: -5px 5px 7px 0px rgba(96, 14, 12, 0.06);
+				border-radius: 6px;
+				display: none;
+			}
+			.cpws-tips2 h4{
+				margin-bottom: 20px;
+				color:#333;
+				font-weight:bold;
+				font-size:16px;
+				text-align: center;
+			}
+			.cpws-tips2 span{
+				position: absolute;
+				right:10px;
+				top:0px;
+				cursor:pointer;
+				font-size:30px;
+				color:#fff;
+			}
+			           
+			.cpws-tipCon{
+				padding:0 20px 20px 20px;
+				line-height:1.6;
+			}
+			.cpws-tipCon p{
+				font-size: 14px;
+				text-indent:2em;
+				color:#555;
+				margin-bottom:10px;
+			}
+			.cpws-tipCon a{
+				text-indent:0em;
+				font-size:14px;
+				color:#f44e57;
+				cursor:default;
+			}
+		/* 点击飘窗结束 */
+/* 裁判日期或裁判年份的icon样式 add by wangyunlei 20250516 */
+.cprq-tips {
+	background: url(/website/wenshu/images/search_left_cprq/info.png) no-repeat center center;
+    width: 15px;
+    height: 15px;
+    margin-top: 9px;
+    margin-left: 2px;
+    display: inline-block;
+}
+
+.cprq-tips:hover {
+	background: url(/website/wenshu/images/search_left_cprq/info_hover.png) no-repeat center center;
+}
+
+</style>
+<script>
+  var timer=null;
+  //智能提示列表index
+  var liInd = -1;
+  $(function(){
+		$('.cpws-tips span').on('click',function(){
+			$('.cpws-tips').fadeOut();
+		})
+		$('.cpws-tips1 span').on('click',function(){
+
+			$('.cpws-tips1').fadeOut();
+
+		})
+	})
+</script>
+
+
+<!--解决ie9以下媒体查询分辨率问题-->
+<!--[if lt IE 9]>
+<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+<script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+<![endif]-->
+
+
+
+<script src="/website/wenshu/181029CR4M5A62CH/index.js?v=1.4"></script>
+<!-- Gridsum tracking code begin. 国双流量监测探针-->
+<script type='text/javascript'>
+      if($globalNet=='outer1'){
+        var _gsq = _gsq || [];
+        (function () {
+          var s = document.createElement('script');
+          s.type = 'text/javascript';
+          s.async = true;
+          s.src = (location.protocol == 'https:' ? 'https://ssl.' : 'http://static.') + 'gridsumdissector.com/js/Clients/GWD-002808-030F33/gs.js';
+          var    firstScript = document.getElementsByTagName('script')[0];
+          firstScript.parentNode.insertBefore(s, firstScript);
+        })();
+      }
+      $('#cpwswApp').on('click',function(){
+    	  $('.cpwswApp').fadeIn();
+  	  })
+    </script>
+<!--Gridsum tracking code end. -->
+
+</head>
+<body>
+
+	<div class="main">
+	<!--意见建议、app下载窗口-->
+	<div class="item_table" data-id="fa4c8aaf469264bcffb3fe4db515e5dd">
+		<diy:lawyee id="_view_1563343828000"
+			var-name="_var_name_1563343828000">
+			<div></div>
+		</diy:lawyee>
+	</div>
+	<div class="top_nav clearfix">
+		<p class="fl" id="showDate"></p>
+		<ul class="list_tool fr">
+			<li id="loginLi"><a
+				href="#" onclick="login('/website/wenshu/181010CARHS5BS3C/index.html?open=login')">登录</a>
+			</li>
+			<li id="logout"><a
+				href="/website/wenshu/181010CARHS5BS3C/index.html?open=reg">注册</a></li>
+			
+			<li id="yjjyPop"><a
+				href="/website/wenshu/181010CARHS5BS3C/index.html?open=login"
+				id='yjjy' onclick="yjjy()">意见建议</a></li>
+			 <li id="goHome"><a href="http://www.court.gov.cn"
+				target="_blank">返回主站</a></li>
+			<!-- <li id="cpwswApp"><a href="javascript:void(0)"
+				onclick="erweima()">App下载</a></li> -->
+			<li><a href="/website/wenshu/181109AWZA70BFK4/index.html"
+				target="_blank">使用帮助</a></li>
+		</ul>
+	</div>
+	<div class="header">
+		<!--页头一栏-->
+		<div class="top_container">
+			<div class="item_table" data-id="c1d78a690e1ac0f37cb31292aa6538fa">
+				<diy:lawyee id="_view_1545039006000" var-name="_var_name_1545039006000">
+					<div></div>
+				</diy:lawyee>
+			</div> 
+			<div class="logo">
+				<img src="/website/wenshu/images/logo.png" alt="">
+			</div>
+		</div>
+		<!--案件导航一栏-->
+		<div class="item_table" data-id="d71ceb19c3cf145b3e6f68a7890926a7">
+			<diy:lawyee id="_view_1540966819000" var-name="_var_name_1540966819000">
+				<div class="navlist_aj">
+					<ul class="navlist_aj_ul clearfix">
+						<li><a href="/website/wenshu/181029CR4M5A62CH/index.html" class="case souye"  target="_blank">首页</a></li>
+						<li><a
+							href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=02"
+							class="case" target="_blank">刑事案件</a></li>
+						<li><a
+							href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=03"
+							class="case" target="_blank">民事案件</a></li>
+						<li><a
+							href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=04"
+							class="case" target="_blank">行政案件</a></li>
+						<li><a
+							href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=05"
+							class="case" target="_blank">赔偿案件</a></li>
+						<li><a
+							href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=10"
+							class="case" target="_blank">执行案件</a></li>
+						<li><a href="javascript:void(0)" class="case list_a">其他案件</a>
+							<div class="other_caseList clearfix otherCases">
+								<a href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=01"
+									target="_blank">管辖案件</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=06"
+									target="_blank">区际司法协助</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=07"
+									target="_blank">国际司法协助</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=09"
+									target="_blank">非诉保全</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=08"
+									target="_blank">司法制裁</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=11"
+									target="_blank">强制清算与破产</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=99"
+									target="_blank">其他</a>
+							</div></li>
+						<li><a href="javascript:void(0)" class="case list_a otherLanguages">民族语言文书</a>
+							<div class="other_caseList clearfix languages">
+								<a href="/website/wenshu/1811087NPAYMP0ZC/index.html?lang=Mongolian"  target="_blank">蒙古语</a>
+								<a href="/website/wenshu/1811087T48BTG4SW/index.html?lang=tibetan"  target="_blank">藏语</a>
+								<a href="/website/wenshu/1811087TASM6FH4H/index.html?lang=uygur"  target="_blank">维吾尔语</a>
+								<a href="/website/wenshu/1811087TGWFGC18H/index.html?lang=korean"  target="_blank">朝鲜语</a>
+								<a href="/website/wenshu/1811087TS4Y7F5AW/index.html?lang=kazakh"  target="_blank">哈萨克语</a>
+						 	</div>
+						</li>
+						<!-- <li><a href="javascript:void(0)" class="case otherCase">其他案件</a>
+							<div class="other_caseList clearfix otherCases">
+								<a href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=01"
+									target="_blank">管辖案件</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=06"
+									target="_blank">区际司法协助</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=07"
+									target="_blank">国际司法协助</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=09"
+									target="_blank">非诉保全</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=08"
+									target="_blank">司法制裁</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=11"
+									target="_blank">强制清算与破产</a> <a
+									href="/website/wenshu/181217BMTKHNT2W0/index.html?s8=99"
+									target="_blank">其他</a>
+							</div></li> -->
+					</ul>
+				</div>
+				
+
+			</diy:lawyee>
+		</div>
+		<!--快速检索、高级检索一栏-->
+				<div class="item_table" data-id="d96c04c7c82b5d682ea0094e837ff065">
+					<diy:lawyee id="_view_1540966814000"var-name="_var_name_1540966814000">
+						<div class="search-con clearfix">
+							<div class="search-wrapper clearfix">
+								<div class="advenced-search">
+									<!-- <span>高级检索</span> -->
+								</div>
+								<div class="search-middle">
+									<input type="text" class="searchKey search-inp"
+										placeholder="输入案由、关键词、法院、当事人、律师" data-val="s21">
+								</div>
+								<div class="search-rightBtn search-click">搜索</div>
+								<div class="helpBtn">
+									<a href="/website/wenshu/181109AWZA70BFK4/index.html" target="_blank"><img
+										src="/website/wenshu/images/help.png" /></a>
+								</div>
+							</div>
+						</div>
+					</diy:lawyee>
+				</div>
+		<div class="slogan">
+			<img src="/website/wenshu/images/slogan.png">
+		</div>
+	</div>
+	<!--法院导航一栏-->
+	<div class="middleCon">
+		<!--文书量统计一栏-->
+		<div class="item_table" data-id="0e19111cd9bdf06cdf90db797f26ae32">
+			<diy:lawyee id="_view_1540966822000"
+				var-name="_var_name_1540966822000">
+				<div class="statistics_top">
+					<ul class="clearfix statistics_list">
+						<li>
+							<p class="icon-xz fl words"></p>
+							<div class="fl hot-right">
+								<p class="words-xz words on">今日新增</p>
+								<p class="text">
+									<span id="WS-T-taj"></span> 篇
+								</p>
+							</div>
+						</li>
+						<li>
+							<p class="icon-ws fl words on"></p>
+							<div class="fl hot-right">
+								<p class="words-ws words">文书总量</p>
+								<p class="text">
+									<span id="WS-C-aj"></span> 篇
+								</p>
+							</div>
+						</li>
+						<li>
+							<p class="icon-fw fl words"></p>
+							<div class="fl hot-right">
+								<p class="words-fw words">访问总量</p>
+								<p class="text">
+									<span id="WZ-Z-zfwl"></span> 次
+								</p>
+							</div>
+						</li>
+					</ul>
+					<div class="ws_details">
+						<div class="today_add ws_con" style="display: block">
+							<!-- <span class="triangle"></span> -->
+							<ul class="clearfix">
+								<li>民事文书 <span id="WS-T-tmsaj"></span>篇
+								</li>
+								<li>刑事文书 <span id="WS-T-txsaj"></span>篇
+								</li>
+								<li>行政文书 <span id="WS-T-txzaj"></span>篇
+								</li>
+								<li>赔偿文书 <span id="WS-T-tpcaj"></span>篇
+								</li>
+								<li>执行文书 <span id="WS-T-tzxaj"></span>篇
+								</li>
+								<li>其他文书 <span id="WS-T-tqtaj"></span>篇
+								</li>
+							</ul>
+						</div>
+						<div class="visite_all ws_con">
+							<!--  <span class="triangle"></span> -->
+							<ul class="clearfix">
+								<li>民事文书 <span id="WS-C-msaj"></span>篇
+								</li>
+								<li>刑事文书 <span id="WS-C-xsaj"></span>篇
+								</li>
+								<li>行政文书 <span id="WS-C-xzaj"></span>篇
+								</li>
+								<li>赔偿文书 <span id="WS-C-pcaj"></span>篇
+								</li>
+								<li>执行文书 <span id="WS-C-zxaj"></span>篇
+								</li>
+								<li>其他文书 <span id="WS-C-qtaj"></span>篇
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</diy:lawyee>
+		</div>
+		<div id="idx_main" class="index_idx_main clearfix">
+			<div class="nav_t">
+				<div class="nav_b">
+					<div class="img_1">
+						<img src="/website/wenshu/images/nav_b.png" width="165"
+							height="64" border="0">
+					</div>
+				</div>
+			</div>
+			<div class="index_map_left">
+				<!--左侧地图-->
+				<!--左侧4级法院-->
+				<div class="item_table" data-id="445ca75605b4426e4439e90d944505d5">
+					<diy:lawyee id="_view_1541490373000"
+						var-name="_var_name_1541490373000">
+						<div></div>
+					</diy:lawyee>
+					<diy:lawyee id="_view_1541491038000"
+						var-name="_var_name_1541491038000">
+						<div></div>
+					</diy:lawyee>
+				</div>
+			</div>
+			<div class="index_map_right">
+				<div class="index_map_right_l"></div>
+				<div class="index_map_right_r">
+					<div class="map_x"></div>
+					<div class="item_table" data-id="f9bb273605e1c0868fbb58b7782be1f3"
+						data-desc="右侧-上部省份地图">
+						<diy:lawyee id="_view_1545018280000"
+							var-name="_var_name_1545018280000">
+							<div></div>
+						</diy:lawyee>
+					</div>
+					<div class="proportion"></div>
+					<div class="item_table" data-id="8509b4e9c79156209ad4f2ac69fd9168"
+						data-desc="右侧-下部法院列表">
+						<diy:lawyee id="_view_1541490383000"
+							var-name="_var_name_1541490383000">
+							<div></div>
+						</diy:lawyee>
+					</div>
+				</div>
+				<!--右侧二、三级法院-->
+			</div>
+		</div>
+	</div>
+	<!--页尾-->
+	<div class="item_table" data-id="c6785537644e9d4db946cbe8d0df7d80">
+		<diy:lawyee id="_view_1540966841000"
+			var-name="_var_name_1540966841000">
+			<div></div>
+		</diy:lawyee>
+	</div>
+
+	<div class="cpws-tips">
+		<!-- <a href="http://data.court.gov.cn/pages/research.html"><img alt="中国司法大数据服务网" src="/website/wenshu/images/sfdsjfww.jpg"></a> -->
+		<!--<a href="http://yxcpws.court.gov.cn/wspx/" target="_blank"><img alt="中国优秀文书评选活动" src="/website/wenshu/images/youxiu.jpg"></a> -->
+		<a href="http://yxcpws.court.gov.cn/wspx/statics/hundred/index.html" target="_blank"><img alt="第四届百篇优秀裁判文书" src="/website/wenshu/images/h4.png"></a>
+	</div>
+	<!-- <div class="cpws-tips1">
+		<h4>升级公告提示<span>&times</span></h4>
+		<div class="cpws-tipCon">
+			<p>为进一步践行司法为民、公正司法根本宗旨，确保正常用户的网站访问体验，我们于9月1日22:00对中国裁判文书网访问方式进行升级，可通过IE9以上版本或使用chrome、360等浏览器访问。用户将需通过手机号码验证的方式进行注册，用户注册登录后可以进行文书查询、文书下载等操作，访问权限、操作习惯与当前一致。</p>
+			<p>感谢大家对中国裁判文书网一直以来的关注和支持，我们将竭力为您提供更优质的服务。</p>
+			<p>问题反馈邮箱：zgcpwsw02@163.com</p>
+			<div class="updateTime">2020年8月31日</div>
+		</div>
+	</div> -->
+	<!-- 点击飘窗  开始 -->
+	<div class="cpws-tipBtn"></div>
+		<div class="cpws-tips2">
+			<span class="closeBtn">&times</span>
+			<h4>网站系统升级维护公告</h4>
+			<div class="cpws-tipCon">
+				<p>为进一步优化网站功能，提升访问速度，我们近期对中国裁判文书网进行升级维护，升级期间，部分功能可能会受到影响，由此给您带来的不便，敬请谅解！您可将相关问题反馈至<a href="javascript:void(0)">cpwsw@court.gov.cn。</a></p>
+				<p>感谢您对中国裁判文书网一直以来的关注和支持！</p>
+				<p style="text-align: right;">中国裁判文书网</p>
+			</div>
+		</div>
+	<!-- 点击飘窗  结束 -->
+	
+	
+	 <!--<div class="cpws-tips1">
+		<h4>公告提示<span>&times</span></h4>
+		<div class="cpws-tipCon">
+			<font size="-2px">公告：因临时技术故障，目前裁判文书网数据更新有所迟缓，由此造成访问者不便，谨表歉意，现正加紧进行故障修复，敬请广大访问者谅解。</font>
+		</div>
+	</div>
+	-->
+	<style>
+	
+	.layui-fixbar {
+    position: fixed;
+    right: 15px;
+    bottom: 45px;
+    z-index: 99!important;
+}
+	.marqueeWrap{
+				position: fixed;
+				bottom:0;
+				left:0;
+				right:0;
+				z-index:10000;
+				height:40px;
+				line-height: 40px;
+				padding:0 30px;
+				background:rgba(0,0,0,.5);
+				filter:progid:DXImageTransform.Microsoft.gradient(startColorstr=#7f000000,endColorstr=#7f000000);
+				color:#fff;
+				font-size: 14px;
+			}
+			.marqueeWrap marquee{
+				width: 100%;
+			}
+	
+	
+	
+	.cpws-tips1{
+            	width:200px;
+            	padding:20px 10px 0 10px;
+            	position:fixed;
+            	top:35px;
+            	right:20px;
+            	background:#f7cab2;
+            	z-index:10001;
+            	border-radius:5px;
+            	-webkit-border-radius:5px;
+            	-moz-border-radius:5px;
+            	-ms-border-radius:5px;
+            	-o-border-radius:5px;
+            	
+            }
+            .cpws-tips1 h4{
+            	text-align: center;
+            	margin-bottom: 20px;
+            	color:#C21E24;
+            	font-weight:bold;
+            	font-size:13px;
+            }
+            .cpws-tips1 h4 span{
+            	float: right;
+            	margin-right:10px;
+            	cursor:pointer;
+            	font-size:20px;
+            	color:#000;
+            	margin-top: -6px;
+            }
+            .cpws-tips1 h4 span:hover{
+            	color:#C21E24;
+            }
+           .cpws-tips1 .cpws-tipCon{
+            	padding:0 20px 20px 20px;
+            	line-height:1.6;
+            }
+           .cpws-tips1 .cpws-tipCon p{
+            	text-indent:26px;
+            	letter-spacing: 1px;
+            	
+            }
+           .cpws-tips1 .updateTime{
+            	padding-top:20px;
+            	text-align: right;
+            }
+	</style>
+	</div>
+	<!--  <div class="marqueeWrap">
+		   <marquee direction="left"  onMouseOut="this.start()" onMouseOver="this.stop()">公告：因临时技术故障，目前裁判文书网数据更新有所迟缓，由此造成访问者不便，谨表歉意，现正加紧进行故障修复，敬请广大访问者谅解。</marquee> 
+		</div>-->
+</body>
+<script>
+		$(function(){
+			$(document).on('click','.cpws-tipBtn',function(){
+				$('.cpws-tips2').fadeIn();
+			}).on('click','.cpws-tips2 span',function(){
+				$('.cpws-tips2').fadeOut();
+			})
+		})
+		</script>
+
+</html>
